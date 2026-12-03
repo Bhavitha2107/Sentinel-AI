@@ -1,0 +1,17 @@
+row_index,fold,true_label,full_prediction,acceleration_prediction,full_correct,acceleration_correct,comparison,volunteer,activity,activity_code
+1168,1,daily_activity,daily_activity,fall,True,False,full_only_correct,107,812,812
+1384,1,daily_activity,fall,fall,False,False,both_wrong,108,812,812
+1385,1,daily_activity,fall,fall,False,False,both_wrong,108,812,812
+129,3,fall,fall,daily_activity,True,False,full_only_correct,101,907,907
+2609,3,fall,daily_activity,daily_activity,False,False,both_wrong,206,903,903
+2610,3,fall,daily_activity,daily_activity,False,False,both_wrong,206,903,903
+2611,3,fall,daily_activity,daily_activity,False,False,both_wrong,206,903,903
+2612,3,fall,daily_activity,daily_activity,False,False,both_wrong,206,903,903
+1613,4,daily_activity,fall,fall,False,False,both_wrong,109,815,815
+1614,4,daily_activity,fall,fall,False,False,both_wrong,109,815,815
+1616,4,daily_activity,fall,fall,False,False,both_wrong,109,815,815
+1617,4,daily_activity,fall,fall,False,False,both_wrong,109,815,815
+1618,4,daily_activity,fall,fall,False,False,both_wrong,109,815,815
+1737,4,fall,daily_activity,daily_activity,False,False,both_wrong,109,920,920
+1953,5,fall,fall,daily_activity,True,False,full_only_correct,110,920,920
+2087,5,fall,daily_activity,daily_activity,False,False,both_wrong,203,910,910

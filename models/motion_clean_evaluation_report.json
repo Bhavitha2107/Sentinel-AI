@@ -1,0 +1,117 @@
+{
+  "evaluation_type": "Saved model evaluated after excluding test repetitions whose raw recordings were identified in duplicate groups crossing the training/test volunteer split.",
+  "model_retrained": false,
+  "original_test_samples": 957,
+  "excluded_test_samples": 5,
+  "remaining_test_samples": 952,
+  "cross_boundary_duplicate_groups_found": 5,
+  "training_volunteers": [
+    "103",
+    "104",
+    "105",
+    "107",
+    "108",
+    "109",
+    "110",
+    "203",
+    "205",
+    "206",
+    "207",
+    "209"
+  ],
+  "testing_volunteers": [
+    "101",
+    "102",
+    "106",
+    "204",
+    "208"
+  ],
+  "remaining_test_label_counts": {
+    "fall": 516,
+    "daily_activity": 436
+  },
+  "excluded_test_records": [
+    {
+      "volunteer": 204,
+      "activity_code": 903,
+      "activity_folder": "903-OneDogruDizlerUzerine",
+      "test_folder": "Test_1",
+      "label": "fall"
+    },
+    {
+      "volunteer": 204,
+      "activity_code": 903,
+      "activity_folder": "903-OneDogruDizlerUzerine",
+      "test_folder": "Test_2",
+      "label": "fall"
+    },
+    {
+      "volunteer": 204,
+      "activity_code": 903,
+      "activity_folder": "903-OneDogruDizlerUzerine",
+      "test_folder": "Test_3",
+      "label": "fall"
+    },
+    {
+      "volunteer": 204,
+      "activity_code": 903,
+      "activity_folder": "903-OneDogruDizlerUzerine",
+      "test_folder": "Test_4",
+      "label": "fall"
+    },
+    {
+      "volunteer": 204,
+      "activity_code": 903,
+      "activity_folder": "903-OneDogruDizlerUzerine",
+      "test_folder": "Test_5",
+      "label": "fall"
+    }
+  ],
+  "accuracy": 0.9989495798319328,
+  "balanced_accuracy": 0.999031007751938,
+  "fall_precision": 1.0,
+  "fall_recall": 0.998062015503876,
+  "fall_f1": 0.9990300678952473,
+  "confusion_matrix_labels": [
+    "daily_activity",
+    "fall"
+  ],
+  "confusion_matrix": [
+    [
+      436,
+      0
+    ],
+    [
+      1,
+      515
+    ]
+  ],
+  "classification_report": {
+    "daily_activity": {
+      "precision": 0.9977116704805492,
+      "recall": 1.0,
+      "f1-score": 0.9988545246277205,
+      "support": 436.0
+    },
+    "fall": {
+      "precision": 1.0,
+      "recall": 0.998062015503876,
+      "f1-score": 0.9990300678952473,
+      "support": 516.0
+    },
+    "accuracy": 0.9989495798319328,
+    "macro avg": {
+      "precision": 0.9988558352402745,
+      "recall": 0.999031007751938,
+      "f1-score": 0.9989422962614839,
+      "support": 952.0
+    },
+    "weighted avg": {
+      "precision": 0.9989519835394112,
+      "recall": 0.9989495798319328,
+      "f1-score": 0.998949672029027,
+      "support": 952.0
+    }
+  },
+  "caveat": "This is a sensitivity analysis, not a new independent validation dataset. Excluding affected test records changes the evaluation sample. Duplicate groups within the same split and other dataset limitations may remain."
+}

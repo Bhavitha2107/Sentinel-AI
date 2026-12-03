@@ -1,0 +1,55 @@
+# Python environments
+.venv/
+.venv_recovery/
+venv/
+__pycache__/
+*.pyc
+
+# Node and Electron
+node_modules/
+desktop-app/node_modules/
+desktop-app/release/
+desktop-app/dist/
+
+# Generated build files
+build/
+dist/
+
+# Datasets
+data/
+datasets/
+*.wav
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Additional dataset folders
+ESC-50/
+sample_audio/
+
+# Additional generated and local folders
+.venv/
+.venv_recovery/
+app/__pycache__/
+notebooks/.ipynb_checkpoints/
+build/
+dist/
+data/
+ESC-50/
+sample_audio/
+__pycache__/
+*.pyc
+
+# Keep trained models
+!models/

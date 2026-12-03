@@ -1,0 +1,104 @@
+{
+  "model_path": "C:\\Users\\bhavi\\OneDrive\\Desktop\\CAPSTONE\\models\\motion_fall_model.joblib",
+  "dataset_rows": 3313,
+  "feature_count": 505,
+  "volunteer_count": 17,
+  "label_counts": {
+    "fall": 1832,
+    "daily_activity": 1481
+  },
+  "evaluation_rows": 957,
+  "duplicate_feature_rows": 96,
+  "duplicate_feature_groups": 46,
+  "duplicate_groups_with_conflicting_labels": 0,
+  "metadata_columns_present": [
+    "label",
+    "activity_code",
+    "activity_folder",
+    "test_folder",
+    "volunteer"
+  ],
+  "top_20_feature_importances": [
+    {
+      "feature": "340535_Acc_Magnitude_max",
+      "importance": 0.06830641317049803
+    },
+    {
+      "feature": "340539_Acc_Magnitude_range",
+      "importance": 0.04741579527994474
+    },
+    {
+      "feature": "340540_Acc_Magnitude_max",
+      "importance": 0.04376297346848147
+    },
+    {
+      "feature": "340535_Acc_Magnitude_range",
+      "importance": 0.03565050343858153
+    },
+    {
+      "feature": "340539_Acc_Magnitude_max",
+      "importance": 0.034213877614076973
+    },
+    {
+      "feature": "340540_Acc_Magnitude_range",
+      "importance": 0.030405135758659916
+    },
+    {
+      "feature": "340540_Acc_Magnitude_std",
+      "importance": 0.029225112673473663
+    },
+    {
+      "feature": "340535_Gyr_Magnitude_range",
+      "importance": 0.02686444856501525
+    },
+    {
+      "feature": "340540_Gyr_Magnitude_max",
+      "importance": 0.025645076152106507
+    },
+    {
+      "feature": "340535_Gyr_Magnitude_max",
+      "importance": 0.024673017511217022
+    },
+    {
+      "feature": "340540_Gyr_Magnitude_range",
+      "importance": 0.020808368170790528
+    },
+    {
+      "feature": "340539_Gyr_Magnitude_max",
+      "importance": 0.019680121531931574
+    },
+    {
+      "feature": "340527_Acc_X_min",
+      "importance": 0.019534635535564216
+    },
+    {
+      "feature": "340539_Gyr_Magnitude_range",
+      "importance": 0.019383878324111647
+    },
+    {
+      "feature": "340540_Acc_Y_range",
+      "importance": 0.018808544317286385
+    },
+    {
+      "feature": "340506_Pitch_max",
+      "importance": 0.017381889127942685
+    },
+    {
+      "feature": "340539_Acc_X_range",
+      "importance": 0.017178544728803348
+    },
+    {
+      "feature": "340537_Acc_Magnitude_max",
+      "importance": 0.016760615775815103
+    },
+    {
+      "feature": "340537_Acc_Magnitude_range",
+      "importance": 0.0161427537259977
+    },
+    {
+      "feature": "340506_Pitch_std",
+      "importance": 0.014958681462146677
+    }
+  ],
+  "warning": "This is a screening audit, not proof that data leakage is present or absent. Correlated recordings, activity-specific patterns, and subject-independent generalization need further tests."
+}

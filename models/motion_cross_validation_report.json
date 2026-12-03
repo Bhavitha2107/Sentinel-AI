@@ -1,0 +1,312 @@
+{
+  "method": "5-fold GroupKFold; volunteers connected by duplicated raw recording signatures are kept in the same fold.",
+  "temporary_models_only": true,
+  "saved_production_model_modified": false,
+  "samples": 3313,
+  "feature_count": 505,
+  "unique_volunteers": [
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "203",
+    "204",
+    "205",
+    "206",
+    "207",
+    "208",
+    "209"
+  ],
+  "volunteer_component_count": 14,
+  "folds": [
+    {
+      "fold": 1,
+      "train_samples": 2705,
+      "validation_samples": 608,
+      "train_volunteers": [
+        "101",
+        "103",
+        "104",
+        "105",
+        "106",
+        "109",
+        "110",
+        "203",
+        "204",
+        "205",
+        "206",
+        "207",
+        "208",
+        "209"
+      ],
+      "validation_volunteers": [
+        "102",
+        "107",
+        "108"
+      ],
+      "accuracy": 0.9967105263157895,
+      "balanced_accuracy": 0.996309963099631,
+      "fall_precision": 0.9941002949852508,
+      "fall_recall": 1.0,
+      "fall_f1": 0.9970414201183432,
+      "confusion_matrix_labels": [
+        "daily_activity",
+        "fall"
+      ],
+      "confusion_matrix": [
+        [
+          269,
+          2
+        ],
+        [
+          0,
+          337
+        ]
+      ]
+    },
+    {
+      "fold": 2,
+      "train_samples": 2572,
+      "validation_samples": 741,
+      "train_volunteers": [
+        "101",
+        "102",
+        "103",
+        "104",
+        "107",
+        "108",
+        "109",
+        "110",
+        "203",
+        "206",
+        "207",
+        "208",
+        "209"
+      ],
+      "validation_volunteers": [
+        "105",
+        "106",
+        "204",
+        "205"
+      ],
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0,
+      "fall_precision": 1.0,
+      "fall_recall": 1.0,
+      "fall_f1": 1.0,
+      "confusion_matrix_labels": [
+        "daily_activity",
+        "fall"
+      ],
+      "confusion_matrix": [
+        [
+          328,
+          0
+        ],
+        [
+          0,
+          413
+        ]
+      ]
+    },
+    {
+      "fold": 3,
+      "train_samples": 2573,
+      "validation_samples": 740,
+      "train_volunteers": [
+        "102",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "203",
+        "204",
+        "205",
+        "208",
+        "209"
+      ],
+      "validation_volunteers": [
+        "101",
+        "103",
+        "206",
+        "207"
+      ],
+      "accuracy": 0.9945945945945946,
+      "balanced_accuracy": 0.9950248756218906,
+      "fall_precision": 1.0,
+      "fall_recall": 0.9900497512437811,
+      "fall_f1": 0.995,
+      "confusion_matrix_labels": [
+        "daily_activity",
+        "fall"
+      ],
+      "confusion_matrix": [
+        [
+          338,
+          0
+        ],
+        [
+          4,
+          398
+        ]
+      ]
+    },
+    {
+      "fold": 4,
+      "train_samples": 2700,
+      "validation_samples": 613,
+      "train_volunteers": [
+        "101",
+        "102",
+        "103",
+        "105",
+        "106",
+        "107",
+        "108",
+        "110",
+        "203",
+        "204",
+        "205",
+        "206",
+        "207",
+        "208"
+      ],
+      "validation_volunteers": [
+        "104",
+        "109",
+        "209"
+      ],
+      "accuracy": 0.9902120717781403,
+      "balanced_accuracy": 0.9893425478695876,
+      "fall_precision": 0.9855072463768116,
+      "fall_recall": 0.9970674486803519,
+      "fall_f1": 0.9912536443148688,
+      "confusion_matrix_labels": [
+        "daily_activity",
+        "fall"
+      ],
+      "confusion_matrix": [
+        [
+          267,
+          5
+        ],
+        [
+          1,
+          340
+        ]
+      ]
+    },
+    {
+      "fold": 5,
+      "train_samples": 2702,
+      "validation_samples": 611,
+      "train_volunteers": [
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "204",
+        "205",
+        "206",
+        "207",
+        "209"
+      ],
+      "validation_volunteers": [
+        "110",
+        "203",
+        "208"
+      ],
+      "accuracy": 0.9983633387888707,
+      "balanced_accuracy": 0.9985250737463127,
+      "fall_precision": 1.0,
+      "fall_recall": 0.9970501474926253,
+      "fall_f1": 0.9985228951255539,
+      "confusion_matrix_labels": [
+        "daily_activity",
+        "fall"
+      ],
+      "confusion_matrix": [
+        [
+          272,
+          0
+        ],
+        [
+          1,
+          338
+        ]
+      ]
+    }
+  ],
+  "summary_mean_and_std": {
+    "accuracy": {
+      "mean": 0.9959761062954791,
+      "std": 0.003793502365419529,
+      "per_fold": [
+        0.9967105263157895,
+        1.0,
+        0.9945945945945946,
+        0.9902120717781403,
+        0.9983633387888707
+      ]
+    },
+    "balanced_accuracy": {
+      "mean": 0.9958404920674845,
+      "std": 0.0041114899083631775,
+      "per_fold": [
+        0.996309963099631,
+        1.0,
+        0.9950248756218906,
+        0.9893425478695876,
+        0.9985250737463127
+      ]
+    },
+    "fall_precision": {
+      "mean": 0.9959215082724124,
+      "std": 0.006357592960065496,
+      "per_fold": [
+        0.9941002949852508,
+        1.0,
+        1.0,
+        0.9855072463768116,
+        1.0
+      ]
+    },
+    "fall_recall": {
+      "mean": 0.9968334694833516,
+      "std": 0.0040673812153504815,
+      "per_fold": [
+        1.0,
+        1.0,
+        0.9900497512437811,
+        0.9970674486803519,
+        0.9970501474926253
+      ]
+    },
+    "fall_f1": {
+      "mean": 0.9963635919117533,
+      "std": 0.003402809595604375,
+      "per_fold": [
+        0.9970414201183432,
+        1.0,
+        0.995,
+        0.9912536443148688,
+        0.9985228951255539
+      ]
+    }
+  },
+  "limitations": "Results depend on this dataset and duplicate audit. Grouping known duplicate recordings reduces one leakage risk but does not establish real-world fall-detection performance."
+}

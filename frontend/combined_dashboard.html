@@ -1,0 +1,1417 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b1c">
+  <title>Sentinel AI | Personal Safety</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #050918;
+      --panel: rgba(10, 23, 49, .91);
+      --panel2: #0b1730;
+      --line: #173d71;
+      --blue: #16c8ff;
+      --purple: #9255ff;
+      --teal: #16e6c1;
+      --text: #edf4ff;
+      --muted: #9aafd0;
+      --good: #28efb4;
+      --warn: #ffbe55;
+      --bad: #ff647e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 12% 0%, #10275b 0%, transparent 34%),
+        radial-gradient(ellipse at 88% 25%, #191044 0%, transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    button, input, select { font: inherit; }
+
+    button, select, input[type="file"] { outline-offset: 3px; }
+
+    header {
+      padding: 22px clamp(18px, 4vw, 58px);
+      border-bottom: 1px solid #174b82;
+      background: rgba(3, 9, 26, .86);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      font-size: 29px;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      border-radius: 15px;
+      box-shadow: 0 0 24px #16c8ff26, inset 0 0 16px #16c8ff12;
+    }
+
+    h1 {
+      font-size: clamp(20px, 2.4vw, 29px);
+      margin: 0 0 6px;
+      letter-spacing: -.6px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--blue), #b58aff);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .subtitle { color: var(--muted); margin: 0; font-size: 13px; }
+
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    nav a {
+      text-decoration: none;
+      color: #c9d9f5;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    nav a.active { background:#1741a4; color:white; box-shadow:0 0 18px #3569ff40; }
+    .page { display:none; animation:appear .22s ease; }
+    .page.active { display:block; }
+    .welcome-panel { padding:clamp(24px,5vw,64px); border:1px solid var(--line); border-radius:22px; background:linear-gradient(130deg,#0b1d3b,#100d2c); margin:20px 0; }
+    .welcome-panel h2 { font-size:clamp(28px,4vw,48px); margin:0 0 14px; }
+    .welcome-panel p { color:var(--muted); max-width:760px; line-height:1.8; }
+    .welcome-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:22px; }
+    .welcome-actions button { width:auto; min-width:170px; }
+    .history-toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:15px 0; }
+    .history-toolbar select { max-width:220px; }
+    .history-record { border:1px solid #20395f; background:#08152c; border-radius:11px; padding:15px; margin:12px 0; overflow-wrap:anywhere; }
+    .history-record h3 { margin:0 0 8px; }
+    .history-record p { margin:6px 0; color:#c2d2eb; font-size:13px; }
+    .history-record pre { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--muted); font-size:11px; }
+    .about-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; }
+    @media(max-width:650px){ .about-grid{grid-template-columns:1fr;} }
+
+    nav a:hover, nav a:focus {
+      background: #1741a4;
+      color: white;
+      box-shadow: 0 0 18px #3569ff40;
+    }
+
+    main {
+      max-width: 1700px;
+      padding: 25px clamp(14px, 2.8vw, 42px) 34px;
+      margin: auto;
+    }
+
+    .section-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin: 26px 0 12px;
+    }
+
+    .api-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: #07142a;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      margin-bottom: 23px;
+      overflow: hidden;
+    }
+
+    .api-item {
+      padding: 17px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      min-width: 0;
+      transition: background .25s;
+    }
+
+    .api-item + .api-item { border-left: 1px solid #1c355b; }
+    .api-item:hover { background: #102349; }
+
+    .api-icon { font-size: 24px; }
+    .api-name { font-weight: 700; font-size: 13px; }
+    .api-port { color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid #176c5e;
+      color: var(--good);
+      background: #0b2a30;
+      border-radius: 30px;
+      padding: 5px 9px;
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 9px currentColor;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+      align-items: stretch;
+    }
+
+    .card {
+      --accent: var(--blue);
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      padding: 22px;
+      border-radius: 17px;
+      border: 1px solid color-mix(in srgb, var(--accent) 48%, #172b4d);
+      background:
+        radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 43%),
+        linear-gradient(150deg, #0b1933, #070f23 75%);
+      box-shadow: 0 8px 28px #00000020, inset 0 1px #ffffff08;
+      transition: transform .28s, border-color .28s, box-shadow .28s;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -110%;
+      width: 70%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      transition: left .7s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 34px color-mix(in srgb, var(--accent) 13%, transparent);
+    }
+
+    .card:hover::before { left: 140%; }
+
+    .audio-card { --accent: var(--blue); }
+    .emotion-card { --accent: var(--purple); }
+    .assessment-card { --accent: #8b7cff; }
+    .history-card { --accent: var(--blue); }
+
+    .card-heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .number {
+      flex-shrink: 0;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .card h2 { margin: 0 0 9px; font-size: 19px; }
+    .card p { line-height: 1.55; }
+
+    .description {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 20px;
+    }
+
+    .field {
+      display: block;
+      font-weight: 600;
+      font-size: 12px;
+      margin: 17px 0 9px;
+    }
+
+    input[type="file"], select {
+      width: 100%;
+      min-width: 0;
+      color: var(--text);
+      background: #08162f;
+      border: 1px solid #284568;
+      border-radius: 9px;
+      padding: 11px;
+      font-size: 12px;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    input[type="file"]:hover, select:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 13px color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+
+    input[type="file"]::file-selector-button {
+      border: 1px solid #49638a;
+      border-radius: 6px;
+      padding: 7px 10px;
+      margin-right: 9px;
+      background: #162b50;
+      color: white;
+      cursor: pointer;
+    }
+
+    button {
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      color: white;
+      background: linear-gradient(105deg, #087fe6, #4c44f5, #9749f5);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+
+    .emotion-card button {
+      background: linear-gradient(105deg, #9c4de9, #6042ed, #a44af4);
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.13);
+      box-shadow: 0 5px 23px color-mix(in srgb, var(--accent, var(--blue)) 25%, transparent);
+    }
+
+    button:active:not(:disabled) { transform: translateY(0); }
+    button:disabled { opacity: .6; cursor: wait; }
+
+    .result {
+      display: none;
+      margin-top: 17px;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #213b62;
+      background: #061127;
+      overflow-wrap: anywhere;
+      animation: appear .3s ease;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result h3 { font-size: 15px; margin: 0 0 12px; }
+    .result p { margin: 7px 0; font-size: 13px; }
+    .error { color: #ff9aa9; border-color: #7f293d; }
+
+    .muted {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .small-note { margin-top: 16px; }
+
+    .prediction {
+      font-size: 24px !important;
+      font-weight: 800;
+      text-transform: capitalize;
+      color: var(--accent);
+    }
+
+    .score-row { margin: 11px 0; }
+    .score-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11px;
+      margin-bottom: 5px;
+      text-transform: capitalize;
+    }
+
+    .score-track {
+      height: 8px;
+      border-radius: 10px;
+      background: #142744;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      width: 0;
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      animation: fillBar .8s ease forwards;
+    }
+
+    @keyframes fillBar { to { width: var(--score); } }
+
+    .limitation {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-top: 20px;
+      padding: 16px 19px;
+      border: 1px solid #875c20;
+      border-radius: 13px;
+      background: linear-gradient(100deg, #2a1c10, #171326);
+      color: #ffcf75;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .limitation strong { color: #ffe1a0; }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 1fr;
+      gap: 17px;
+      margin-top: 18px;
+      align-items: start;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .section-title h2 { font-size: 19px; }
+    .section-title p { color: var(--muted); font-size: 12px; margin-top: 0; }
+
+    .assessment-output {
+      border: 1px solid #243f6b;
+      border-radius: 12px;
+      background: #07142c;
+      padding: 16px;
+      margin-top: 15px;
+      min-height: 95px;
+    }
+
+    .history-item {
+      border: 1px solid #20395f;
+      background: #08152c;
+      border-radius: 11px;
+      padding: 14px;
+      margin-top: 11px;
+      transition: border-color .2s, background .2s;
+    }
+
+    .history-item:hover { border-color: var(--blue); background: #0c1d3a; }
+    .history-item h3 { margin: 0 0 7px; font-size: 13px; }
+    .history-item p { margin: 5px 0; font-size: 12px; color: #c2d2eb; }
+
+    .secondary-button {
+      width: auto;
+      min-width: 105px;
+      margin-top: 0;
+      padding: 9px 13px;
+      background: #142b52;
+      border-color: #365b96;
+      white-space: nowrap;
+    }
+
+    .history-empty {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-height: 100px;
+      padding: 16px;
+      color: var(--muted);
+      border: 1px solid #1c365a;
+      background: #07142a;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .empty-icon { font-size: 27px; color: var(--blue); }
+
+    footer {
+      border-top: 1px solid #172e50;
+      padding: 19px clamp(18px, 4vw, 58px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 11px;
+      background: #050b18;
+    }
+
+    .footer-brand { color: #c8d8f5; font-weight: 700; }
+
+    @media (max-width: 1050px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      header { align-items: flex-start; }
+      nav { width: 100%; }
+      .api-strip { grid-template-columns: 1fr; }
+      .api-item + .api-item {
+        border-left: 0;
+        border-top: 1px solid #1c355b;
+      }
+      .api-item { justify-content: flex-start; }
+      .cards { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* Keep simulated monitoring results visible */
+#simulationStatus,
+#simulationPrediction,
+#simulationEvents {
+    display: block;
+}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div>
+        <h1>AI-Enabled Personal <span class="gradient-text">Safety System</span></h1>
+        <p class="subtitle">Audio classification, emotion recognition and dataset-based motion classification</p>
+      </div>
+    </div>
+
+    <nav aria-label="Dashboard navigation">
+      <a href="#home" class="nav-link active" data-page="home">Home</a>
+      <a href="#analytics" class="nav-link" data-page="analytics">Analytics</a>
+      <a href="#history" class="nav-link" data-page="history">History</a>
+      <a href="#about" class="nav-link" data-page="about">About</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <div class="section-label">System connectivity</div>
+
+    <section class="api-strip" aria-label="API connection status">
+      <div class="api-item">
+        <span class="api-icon" style="color:var(--blue)">♪</span>
+        <div>
+          <div class="api-name">Audio API</div>
+          <div class="api-port">Port 8002 · Sound classification</div>
+          <span class="status-pill" id="audioStatus"><span class="dot"></span>Checking...</span>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <span class="api-icon" style="color:var(--purple)">☺</span>
+        <div>
+          <div class="api-name">Emotion API</div>
+          <div class="api-port">Port 8003 · RAVDESS SVM</div>
+          <span class="status-pill" id="emotionStatus"><span class="dot"></span>Checking...</span>
+        </div>
+      </div>
+
+      <div class="api-item">
+        <span class="api-icon" style="color:var(--teal)">⌁</span>
+        <div>
+          <div class="api-name">Motion API</div>
+          <div class="api-port">Port 8001 · Motion analysis</div>
+          <span class="status-pill" id="motionStatus"><span class="dot"></span>Checking...</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-label" id="analytics">Analysis modules / 01—03</div>
+
+    <div class="cards">
+      <section class="card audio-card">
+        <div class="card-heading">
+          <span class="number">01</span>
+          <div>
+            <h2>Audio Analysis</h2>
+            <p class="description">Upload a WAV recording for classification using the existing audio model.</p>
+          </div>
+        </div>
+
+        <label class="field" for="audioFile">Choose a WAV audio file</label>
+        <input id="audioFile" type="file" accept=".wav,audio/wav">
+
+        <button id="audioButton" onclick="analyzeAudio()">Analyze Audio &nbsp; </button>
+
+        <div id="audioResult" class="result" aria-live="polite"></div>
+
+        <p class="muted small-note">Classes: crying_baby, laughing and other_sound.</p>
+      </section>
+
+      <section class="card emotion-card">
+        <div class="card-heading">
+          <span class="number">02</span>
+          <div>
+            <h2>Emotion Recognition</h2>
+            <p class="description">Estimate an emotion from acted speech using the experimental RAVDESS SVM model.</p>
+          </div>
+        </div>
+
+        <label class="field" for="emotionFile">☺ &nbsp; Choose a WAV audio file</label>
+        <input id="emotionFile" type="file" accept=".wav,audio/wav">
+
+        <button id="emotionButton" onclick="analyzeEmotion()">Analyze Emotion &nbsp; </button>
+
+        <div id="emotionResult" class="result" aria-live="polite"></div>
+
+        <p class="muted small-note">Classes: angry, calm, disgust, fearful, happy, neutral, sad and surprised. Experimental model; not a validated distress detector.</p>
+      </section>
+
+      <section class="card" id="simulatedMonitoring">
+      <div class="card-heading">
+        <span class="number">04</span>
+        <div>
+          <h2>Simulated Live Motion Monitoring</h2>
+          <p class="description">Dataset-based sensor replay with automatic motion prediction.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0">
+        <span style="background:#f59e0b;color:#111;padding:6px 12px;border-radius:20px;font-weight:700;font-size:12px">
+          SIMULATION MODE
+        </span>
+        <span class="muted">No physical sensors connected</span>
+      </div>
+
+      <p class="muted">
+        This feature replays previously recorded sensor data progressively to simulate monitoring.
+        It is not real-time hardware monitoring.
+      </p>
+
+      <label class="field" for="simulationTrial">Dataset trial folder</label>
+      <input id="simulationTrial" type="text"
+        value="917-YataktanDusme / Test_1"
+        readonly>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0">
+        <button id="simulationStartButton" onclick="startMotionSimulation()">
+          Start Simulated Monitoring
+        </button>
+        <button id="simulationStopButton" onclick="stopMotionSimulation()" disabled>
+          Stop Monitoring
+        </button>
+      </div>
+
+      <div id="simulationStatus" class="result" aria-live="polite">
+        <p><strong>Status:</strong> Simulation not started</p>
+      </div>
+
+      <div style="margin-top:20px">
+        <h3>Simulated Sensor Signal</h3>
+        <canvas id="simulationMotionChart"
+          style="width:100%;height:300px;display:block">
+        </canvas>
+      </div>
+
+      <div style="margin-top:20px">
+        <h3>Monitoring Prediction</h3>
+        <div id="simulationPrediction" class="result" aria-live="polite">
+          Waiting for simulation...
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <h3>Monitoring Events</h3>
+        <div id="simulationEvents" class="result" aria-live="polite">
+          No simulated events yet.
+        </div>
+      </div>
+
+      <p class="muted small-note">
+        Experimental model. Dataset replay results do not establish real-world fall detection reliability.
+      </p>
+    </section>
+<section class="limitation" id="about">
+      <span style="font-size:22px"></span>
+      <div>
+        <strong>Prototype limitation:</strong>
+        These models are demonstrations, not validated emergency detection systems.
+        Predictions may be wrong. The emotion model recognizes acted emotional speech,
+        and the motion model was trained on a public activity dataset, not live wearable data. No emergency services or trusted
+        contacts are notified by this dashboard.
+      </div>
+    </section>
+
+    <div class="bottom-grid">
+      <section class="card assessment-card">
+        <div class="section-title">
+          <div>
+            <h2>Unified Safety Assessment</h2>
+            <p>Review the latest outputs from the available analysis modules.</p>
+          </div>
+          <span class="number">LIVE REVIEW</span>
+        </div>
+
+        <button id="assessmentButton" onclick="runAssessment()">Generate Safety Assessment</button>
+
+        <div id="assessmentResult" class="assessment-output" aria-live="polite">
+          <strong>No assessment generated yet.</strong>
+          <p class="muted">Run one or more analysis modules above, then generate a combined review.</p>
+        </div>
+      </section>
+
+      <section class="card history-card" id="history">
+        <div class="section-title">
+          <div>
+            <h2>&nbsp; Safety Event History</h2>
+            <p>Assessment history for this browser session.</p>
+          </div>
+          <button class="secondary-button" onclick="clearEventHistory()">Clear History</button>
+        </div>
+
+        <div id="eventHistory" aria-live="polite">
+          <div class="history-empty">
+            <span class="empty-icon"></span>
+            <div>No events recorded yet.<p class="muted">Generated assessments will appear here with timestamps.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div>
+      <div class="footer-brand">S &nbsp; AI-Enabled Personal Safety System</div>
+      <div class="muted">Personal Safety Prototype · Local development dashboard</div>
+    </div>
+    <div>Audio AI &nbsp; · &nbsp; Emotion AI &nbsp; · &nbsp; Motion AI</div>
+  </footer>
+
+  <script>
+    const AUDIO_API = "http://127.0.0.1:8002";
+    const EMOTION_API = "http://127.0.0.1:8003";
+    const MOTION_API = "http://127.0.0.1:8001";
+    const HISTORY_API = "http://127.0.0.1:8004";
+
+    const latestResults = {
+      audio: null,
+      emotion: null,
+      motion: null
+    };
+
+    const eventHistory = []; // Compatibility only; persistent records are loaded from SQLite.
+
+    async function saveHistory(record) {
+      try {
+        const response = await fetch(HISTORY_API + "/history", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "History save failed");
+        await loadHistory();
+        return data;
+      } catch (error) {
+        console.error("Could not save history:", error);
+        showHistoryNotice("Analysis completed, but history could not be saved. Check that the History API on port 8004 is running.", true);
+        return null;
+      }
+    }
+
+    function showHistoryNotice(message, isError = false) {
+      const el = document.getElementById("historyNotice");
+      if (!el) return;
+      el.textContent = message;
+      el.style.color = isError ? "var(--bad)" : "var(--muted)";
+    }
+
+    async function loadHistory() {
+      const container = document.getElementById("persistentHistory");
+      if (!container) return;
+      const kind = document.getElementById("historyKind")?.value || "all";
+      container.innerHTML = '<div class="history-empty">Loading saved records…</div>';
+      try {
+        const response = await fetch(`${HISTORY_API}/history?kind=${encodeURIComponent(kind)}&limit=200`);
+        const records = await response.json();
+        if (!response.ok) throw new Error(records.detail || "Could not load history");
+        if (!records.length) {
+          container.innerHTML = '<div class="history-empty"><span class="empty-icon"></span><div>No saved records yet.<p class="muted">Run an analysis or training script to create records.</p></div></div>';
+          showHistoryNotice("Connected to SQLite history.");
+          return;
+        }
+        container.innerHTML = records.map(record => `
+          <article class="history-record">
+            <h3>${escapeHtml(record.record_type || "Record")} <span class="number">${escapeHtml(record.kind || "analysis")}</span></h3>
+            <p><strong>Time:</strong> ${escapeHtml(new Date(record.created_at).toLocaleString())}</p>
+            <p><strong>Model:</strong> ${escapeHtml(record.model_name || "unspecified")}</p>
+            <p>${escapeHtml(record.summary || "No summary provided")}</p>
+            <details><summary>View record details</summary><pre>${escapeHtml(JSON.stringify(record.details || {}, null, 2))}</pre></details>
+          </article>`).join("");
+        showHistoryNotice(`${records.length} saved record(s) loaded from SQLite.`);
+      } catch (error) {
+        container.innerHTML = '<div class="history-empty">Unable to load saved history. Check that the History API is running on port 8004.</div>';
+        showHistoryNotice(error.message, true);
+      }
+    }
+
+    function showPage(page) {
+      document.querySelectorAll(".page").forEach(section => section.classList.toggle("active", section.id === `page-${page}`));
+      document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link.dataset.page === page));
+      if (page === "history") loadHistory();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function initializePages() {
+      const main = document.querySelector("main");
+      const originalNodes = Array.from(main.children);
+      const pageHome = document.createElement("section"); pageHome.id = "page-home"; pageHome.className = "page active";
+      pageHome.innerHTML = `<div class="welcome-panel"><div class="section-label">AI · IoT · Personal Safety</div><h2>Welcome to <span class="gradient-text">Sentinel AI</span></h2><p>An experimental personal-safety capstone prototype combining audio classification, acted-speech emotion recognition, and experimental fall-versus-daily-activity classification in one interface.</p><p>Explore the Analytics page to run the available demonstrations, or open History to review records saved in the local SQLite database.</p><div class="welcome-actions"><button onclick="showPage('analytics')">Open Analytics </button><button class="secondary-button" onclick="showPage('history')">View History</button></div><div class="limitation"><span>Note</span><div><strong>Prototype only:</strong> This dashboard is not a validated emergency detector and does not contact emergency services.</div></div></div>`;
+      const pageAnalytics = document.createElement("section"); pageAnalytics.id = "page-analytics"; pageAnalytics.className = "page";
+      const pageHistory = document.createElement("section"); pageHistory.id = "page-history"; pageHistory.className = "page";
+      pageHistory.innerHTML = `<div class="section-label">Persistent records</div><section class="card history-card"><div class="section-title"><div><h2>Analysis & Training History</h2><p>Records stored in SQLite and retained across browser refreshes.</p></div><button class="secondary-button" onclick="loadHistory()">Refresh</button></div><div class="history-toolbar"><label for="historyKind">Show records:</label><select id="historyKind" onchange="loadHistory()"><option value="all">All records</option><option value="analysis">Analysis only</option><option value="training">Training only</option></select></div><p id="historyNotice" class="muted" aria-live="polite">Connecting to history database…</p><div id="persistentHistory" aria-live="polite"></div></section>`;
+      const pageAbout = document.createElement("section"); pageAbout.id = "page-about"; pageAbout.className = "page";
+      pageAbout.innerHTML = `<div class="section-label">Project information</div><h2>About Sentinel AI</h2><p class="description">AI-Enabled Personal Safety System — capstone prototype.</p><div class="about-grid"><section class="card"><h2>Project objective</h2><p>Explore how audio classification, acted-speech emotion recognition, and motion-pattern classification could contribute to a staged personal-safety review workflow.</p></section><section class="card"><h2>Technologies</h2><p>Python, FastAPI, scikit-learn, librosa, NumPy, JavaScript, HTML/CSS, and SQLite.</p></section><section class="card"><h2>Model status</h2><p>Audio model classes are crying_baby, laughing, and other_sound. The emotion model uses acted RAVDESS speech. Motion classification uses six uploaded sensor recordings from a public dataset; it is not live sensor monitoring.</p></section><section class="card"><h2>Limitations & safety</h2><p>Outputs may be incorrect and are not validated emergency alerts. Motion predictions are not based on live phone sensors; emotion recognition does not prove distress. Do not rely on this prototype in a real emergency.</p></section></div>`;
+      main.replaceChildren(pageHome, pageAnalytics, pageHistory, pageAbout);
+      originalNodes.forEach(node => {
+        // Keep connectivity, analysis modules, limitation, and unified assessment on Analytics.
+        pageAnalytics.appendChild(node);
+      });
+      // Remove the old in-session event-history card; persistent history has its own page.
+      const oldHistory = pageAnalytics.querySelector("#history");
+      if (oldHistory) oldHistory.remove();
+      document.querySelectorAll(".nav-link").forEach(link => link.addEventListener("click", event => {
+        event.preventDefault(); const page = link.dataset.page; history.replaceState(null, "", `#${page}`); showPage(page);
+      }));
+      const initial = location.hash.replace("#", "");
+      showPage(["home", "analytics", "history", "about"].includes(initial) ? initial : "home");
+    }
+
+    async function checkApi(url, endpoint, elementId) {
+      const element = document.getElementById(elementId);
+
+      try {
+        const response = await fetch(url + endpoint);
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        element.innerHTML = '<span class="dot"></span>Connected';
+        element.style.color = "var(--good)";
+        element.style.borderColor = "#176c5e";
+      } catch (error) {
+        element.innerHTML = '<span class="dot"></span>Not connected';
+        element.style.color = "var(--bad)";
+        element.style.borderColor = "#7f293d";
+      }
+    }
+
+    function showResult(elementId, html, isError = false) {
+      const element = document.getElementById(elementId);
+      element.style.display = "block";
+      element.classList.toggle("error", isError);
+      element.innerHTML = html;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function validateWav(inputId, resultId) {
+      const input = document.getElementById(inputId);
+
+      if (!input.files.length) {
+        showResult(resultId, "Please choose a WAV file first.", true);
+        return null;
+      }
+
+      const file = input.files[0];
+
+      if (!file.name.toLowerCase().endsWith(".wav")) {
+        showResult(resultId, "Please select a .wav file.", true);
+        return null;
+      }
+
+      return file;
+    }
+
+    async function postAudio(api, endpoint, file) {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await fetch(api + endpoint, {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          typeof data.detail === "string"
+            ? data.detail
+            : JSON.stringify(data.detail || "Request failed")
+        );
+      }
+
+      return data;
+    }
+
+    async function analyzeAudio() {
+      const file = validateWav("audioFile", "audioResult");
+      if (!file) return;
+
+      const button = document.getElementById("audioButton");
+      button.disabled = true;
+      button.textContent = "Analyzing...";
+
+      try {
+        const data = await postAudio(AUDIO_API, "/predict", file);
+        latestResults.audio = data;
+        await saveHistory({kind:"analysis", record_type:"Audio analysis", model_name:data.model || "distress_audio_rf", summary:`${data.label || "unknown"} (${data.severity || "unknown"})`, details:{filename:file.name, result:data}});
+
+        const confidence = Number.isFinite(Number(data.confidence))
+          ? (Number(data.confidence) * 100).toFixed(1) + "%"
+          : "Not provided";
+
+        showResult("audioResult", `
+          <h3>Audio Prediction</h3>
+          <p><strong>Class:</strong> ${escapeHtml(data.label)}</p>
+          <p><strong>Severity:</strong> ${escapeHtml(data.severity)}</p>
+          <p><strong>Confidence:</strong> ${confidence}</p>
+          <p class="muted">Model: ${escapeHtml(data.model)}</p>
+        `);
+      } catch (error) {
+        showResult("audioResult",
+          "Audio analysis failed: " + escapeHtml(error.message), true);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Analyze Audio ";
+      }
+    }
+
+    async function analyzeEmotion() {
+      const file = validateWav("emotionFile", "emotionResult");
+      if (!file) return;
+
+      const button = document.getElementById("emotionButton");
+      button.disabled = true;
+      button.textContent = "Analyzing...";
+
+      try {
+        const data = await postAudio(EMOTION_API, "/predict-emotion", file);
+        latestResults.emotion = data;
+        await saveHistory({kind:"analysis", record_type:"Emotion analysis", model_name:data.model || "ravdess_svm_experimental", summary:`Predicted emotion: ${data.predicted_emotion || "unknown"}`, details:{filename:file.name, result:data}});
+
+        let scoreHtml = "";
+        const scores = data.scores || {};
+
+        for (const [label, score] of Object.entries(scores).sort((a, b) => b[1] - a[1])) {
+          const percent = Math.max(0, Math.min(100, Number(score) * 100));
+
+          scoreHtml += `
+            <div class="score-row">
+              <div class="score-label">
+                <span>${escapeHtml(label)}</span>
+                <strong>${percent.toFixed(1)}%</strong>
+              </div>
+              <div class="score-track">
+                <div class="score-fill" style="--score:${percent}%"></div>
+              </div>
+            </div>
+          `;
+        }
+
+        showResult("emotionResult", `
+          <h3>☺ &nbsp; Emotion Prediction</h3>
+          <p class="prediction">${escapeHtml(data.predicted_emotion)}</p>
+          <p class="muted">Model: ${escapeHtml(data.model)}</p>
+          <hr style="border-color:#253d60">
+          <p><strong>Class scores</strong></p>
+          ${scoreHtml}
+          <p class="muted">${escapeHtml(data.notice || "Experimental model; predictions may be incorrect.")}</p>
+        `);
+      } catch (error) {
+        showResult("emotionResult",
+          "Emotion analysis failed: " + escapeHtml(error.message), true);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Analyze Emotion ";
+      }
+    }
+
+    async function analyzeMotion() {
+      const fields = [
+        ["motionHead", "head"],
+        ["motionChest", "chest"],
+        ["motionWaist", "waist"],
+        ["motionWrist", "right_wrist"],
+        ["motionThigh", "right_thigh"],
+        ["motionAnkle", "right_ankle"]
+      ];
+      for (const [id] of fields) {
+        if (!document.getElementById(id).files.length) {
+          showResult("motionResult", "Please choose all six sensor files from the same dataset test repetition.", true);
+          return;
+        }
+      }
+
+      const button = document.getElementById("motionButton");
+      const formData = new FormData();
+      for (const [id, fieldName] of fields) {
+        formData.append(fieldName, document.getElementById(id).files[0]);
+      }
+      button.disabled = true;
+      button.textContent = "Analyzing sensor files...";
+
+      try {
+        const response = await fetch(MOTION_API + "/motion-predict-real", {
+          method: "POST",
+          body: formData
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail || "Motion request failed"));
+        }
+        latestResults.motion = data;
+        const filenames = fields.map(([id]) => document.getElementById(id).files[0].name);
+        await saveHistory({
+          kind: "analysis",
+          record_type: "Motion analysis",
+          model_name: data.model || "motion_fall_model",
+          summary: `Prediction: ${data.prediction || "unknown"}`,
+          details: { filenames, result: data, input_type: "six real dataset sensor recordings" }
+        });
+
+        let probabilityHtml = "";
+        for (const [label, score] of Object.entries(data.probabilities || {})) {
+          const percent = Math.max(0, Math.min(100, Number(score) * 100));
+          probabilityHtml += `
+            <div class="score-row">
+              <div class="score-label"><span>${escapeHtml(label.replaceAll("_", " "))}</span><strong>${percent.toFixed(1)}%</strong></div>
+              <div class="score-track"><div class="score-fill" style="--score:${percent}%; background:linear-gradient(90deg,var(--teal),var(--blue))"></div></div>
+            </div>`;
+        }
+        const rowSummary = Object.entries(data.sensor_rows || {}).map(([sensor, rows]) => `${sensor}: ${rows} rows`).join(" · ");
+        showResult("motionResult", `
+          <h3>⌁ &nbsp; Real-Data Motion Prediction</h3>
+          <p class="prediction">${escapeHtml(String(data.prediction).replaceAll("_", " "))}</p>
+          ${probabilityHtml}
+          <p class="muted">Model: ${escapeHtml(data.model || "motion_fall_model")}</p>
+          <p class="muted">Rows processed: ${escapeHtml(rowSummary)}</p>
+          <p class="muted">${escapeHtml(data.warning || "Experimental model result")}</p>
+        `);
+      } catch (error) {
+        showResult("motionResult", "Motion analysis failed: " + escapeHtml(error.message), true);
+      } finally {
+        button.disabled = false;
+        button.textContent = "Analyze Six Sensor Files ";
+      }
+    }
+
+    async function runAssessment() {
+      const audio = latestResults.audio;
+      const emotion = latestResults.emotion;
+      const motion = latestResults.motion;
+
+      if (!audio && !emotion && !motion) {
+        showResult(
+          "assessmentResult",
+          "<strong>No analysis results yet.</strong><p class='muted'>Run at least one module before generating an assessment.</p>",
+          true
+        );
+        return;
+      }
+
+      const findings = [];
+
+      if (audio) findings.push("Audio: " + audio.label);
+      if (emotion) findings.push("Estimated emotion: " + emotion.predicted_emotion);
+      if (motion) findings.push("Motion: " + motion.prediction);
+
+      const time = new Date().toLocaleString();
+      const summary = findings.join(" | ");
+      const assessment = "Experimental review required";
+
+      showResult("assessmentResult", `
+        <h3>Assessment Summary</h3>
+        <p><strong>Outcome:</strong> ${escapeHtml(assessment)}</p>
+        ${findings.map(item => `<p>${escapeHtml(item)}</p>`).join("")}
+        <p class="muted">Generated: ${escapeHtml(time)}</p>
+        <p class="muted">This is a review summary, not a validated risk score or confirmation of an emergency. Verify the situation independently.</p>
+      `);
+
+      eventHistory.unshift({ time, assessment, summary });
+      await saveHistory({kind:"analysis", record_type:"Unified safety assessment", model_name:"combined-review", summary, details:{assessment, findings, audio, emotion, motion, note:"Experimental review only; not a validated risk score."}});
+      renderEventHistory();
+    }
+
+    function renderEventHistory() {
+      const container = document.getElementById("eventHistory");
+
+      if (eventHistory.length === 0) {
+        container.innerHTML = `
+          <div class="history-empty">
+            <span class="empty-icon"></span>
+            <div>No events recorded yet.
+              <p class="muted">Generated assessments will appear here with timestamps.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = eventHistory.map((event, index) => `
+        <div class="history-item">
+          <h3>&nbsp; Event ${eventHistory.length - index}</h3>
+          <p><strong>Time:</strong> ${escapeHtml(event.time)}</p>
+          <p><strong>Assessment:</strong> ${escapeHtml(event.assessment)}</p>
+          <p>${escapeHtml(event.summary)}</p>
+        </div>
+      `).join("");
+    }
+
+    function clearEventHistory() {
+      if (eventHistory.length && !confirm("Clear all events from this browser session?")) {
+        return;
+      }
+
+      eventHistory.length = 0;
+      renderEventHistory();
+    }
+
+    // ============ SIMULATED MOTION MONITORING ============
+
+    let simulationActive = false;
+    let simulationTimer = null;
+    let simulationGraphData = [];
+    let simulationEventsSeen = 0;
+
+    async function startMotionSimulation() {
+      const startButton = document.getElementById("simulationStartButton");
+      const stopButton = document.getElementById("simulationStopButton");
+      const status = document.getElementById("simulationStatus");
+
+      if (simulationActive) return;
+
+      startButton.disabled = true;
+      status.innerHTML = "Initializing dataset replay...";
+
+      try {
+        const response = await fetch(MOTION_API + "/simulation-start", {
+          method: "POST"
+        });
+
+        if (!response.ok) {
+          throw new Error(await response.text());
+        }
+
+        const data = await response.json();
+
+        simulationActive = true;
+        simulationGraphData = [];
+        simulationEventsSeen = 0;
+
+        startButton.disabled = true;
+        stopButton.disabled = false;
+
+        status.innerHTML =
+          "<strong>SIMULATION RUNNING</strong><br>" +
+          escapeHtml(data.mode) + " | " +
+          data.sensor_count + " sensors | " +
+          data.total_rows + " samples";
+
+        document.getElementById("simulationPrediction").innerHTML =
+          "Waiting for model prediction...";
+
+        document.getElementById("simulationEvents").innerHTML =
+          "<p>Simulation started. No alerts recorded yet.</p>";
+
+        drawSimulationGraph();
+        simulationPoll();
+
+      } catch (error) {
+        simulationActive = false;
+        startButton.disabled = false;
+        stopButton.disabled = true;
+
+        status.innerHTML =
+          "<span style='color:#ef4444'>Startup failed: " +
+          escapeHtml(error.message) + "</span>";
+      }
+    }
+
+    async function simulationPoll() {
+      if (!simulationActive) return;
+
+      try {
+        const response = await fetch(MOTION_API + "/simulation-step");
+
+        if (!response.ok) {
+          throw new Error(await response.text());
+        }
+
+        const data = await response.json();
+
+        if (data.graph_data) {
+          simulationGraphData.push(...data.graph_data);
+
+          if (simulationGraphData.length > 250) {
+            simulationGraphData =
+              simulationGraphData.slice(-250);
+          }
+        }
+
+        drawSimulationGraph();
+
+        const prediction = data.prediction || "unknown";
+
+        document.getElementById("simulationPrediction").innerHTML = `
+          <div style="padding:12px;border-radius:10px;background:#172033;margin-top:12px">
+            <h3>Model Prediction: ${escapeHtml(prediction.replace(/_/g, " ").toUpperCase())}</h3>
+            <p>Progress: ${escapeHtml(String(data.progress_percent))}%</p>
+            <p>Samples processed: ${escapeHtml(String(data.cursor))} / ${escapeHtml(String(data.total_rows))}</p>
+            ${
+              data.probabilities && Object.keys(data.probabilities).length
+              ? Object.entries(data.probabilities).map(([label,value]) =>
+                  `<p>${escapeHtml(label)}: ${escapeHtml(String((value*100).toFixed(2)))}%</p>`
+                ).join("")
+              : ""
+            }
+            <p class="muted">Experimental dataset model output — not a real-world emergency determination.</p>
+          </div>
+        `;
+
+        const events = data.events || [];
+
+        if (data.event) {
+          simulationEventsSeen++;
+        }
+
+        document.getElementById("simulationEvents").innerHTML =
+          events.length
+          ? events.map(event => `
+              <div style="padding:10px;margin:8px 0;border-left:4px solid #ef4444;background:#291c25;border-radius:8px">
+                <strong>${escapeHtml(event.type)}</strong>
+                <p>${escapeHtml(event.message)}</p>
+                <small>Sample position: ${escapeHtml(String(event.row))}</small>
+              </div>
+            `).join("")
+          : `
+              <div style="padding:12px;border-left:4px solid #34d399;background:#10251f;border-radius:8px">
+                <strong>No fall flags in the current replay window.</strong>
+                <p>Model output: ${escapeHtml(prediction.replace(/_/g, " ").toUpperCase())}</p>
+                <small>This is an experimental dataset result, not a real-world safety determination.</small>
+              </div>
+            `;
+
+        const status = document.getElementById("simulationStatus");
+
+        status.innerHTML =
+          "<strong>SIMULATION RUNNING</strong> — " +
+          escapeHtml(String(data.progress_percent)) +
+          "% complete";
+
+        if (data.finished) {
+          simulationActive = false;
+          clearTimeout(simulationTimer);
+
+          document.getElementById("simulationStartButton").disabled = false;
+          document.getElementById("simulationStopButton").disabled = true;
+
+          status.innerHTML =
+            "<strong>SIMULATION COMPLETE</strong> — Dataset replay finished.";
+
+          return;
+        }
+
+        simulationTimer = setTimeout(simulationPoll, 1000);
+
+      } catch (error) {
+        simulationActive = false;
+        clearTimeout(simulationTimer);
+
+        document.getElementById("simulationStartButton").disabled = false;
+        document.getElementById("simulationStopButton").disabled = true;
+
+        document.getElementById("simulationStatus").innerHTML =
+          "<span style='color:#ef4444'>Simulation error: " +
+          escapeHtml(error.message) + "</span>";
+      }
+    }
+
+    async function stopMotionSimulation() {
+      simulationActive = false;
+      clearTimeout(simulationTimer);
+
+      document.getElementById("simulationStartButton").disabled = false;
+      document.getElementById("simulationStopButton").disabled = true;
+
+      try {
+        await fetch(MOTION_API + "/simulation-stop", {
+          method: "POST"
+        });
+
+        document.getElementById("simulationStatus").innerHTML =
+          "<strong>SIMULATION STOPPED</strong>";
+
+      } catch (error) {
+        document.getElementById("simulationStatus").innerHTML =
+          "Simulation stopped locally.";
+      }
+    }
+
+    function drawSimulationGraph() {
+      const canvas = document.getElementById("simulationMotionChart");
+      if (!canvas) return;
+
+      const ctx = canvas.getContext("2d");
+      const width = canvas.width;
+      const height = canvas.height;
+
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.fillStyle = "#0b1020";
+      ctx.fillRect(0, 0, width, height);
+
+      const data = simulationGraphData;
+
+      if (!data.length) {
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "14px Arial";
+        ctx.fillText("Waiting for simulated sensor data...", 20, 30);
+        return;
+      }
+
+      const padding = 40;
+      const plotWidth = width - padding * 2;
+      const plotHeight = height - padding * 2;
+
+      const values = data.flatMap(d => [d.acc_x, d.acc_y, d.acc_z]);
+
+      let minValue = Math.min(...values);
+      let maxValue = Math.max(...values);
+
+      if (maxValue === minValue) {
+        maxValue += 1;
+        minValue -= 1;
+      }
+
+      const range = maxValue - minValue;
+
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1;
+
+      for (let i = 0; i <= 4; i++) {
+        const y = padding + (plotHeight * i / 4);
+        ctx.beginPath();
+        ctx.moveTo(padding, y);
+        ctx.lineTo(width - padding, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "12px Arial";
+
+      ctx.fillText("Acceleration", 8, 18);
+      ctx.fillText("X / Y / Z", 8, height - 8);
+
+      const series = [
+        { key: "acc_x", label: "X", line: "#60a5fa" },
+        { key: "acc_y", label: "Y", line: "#34d399" },
+        { key: "acc_z", label: "Z", line: "#fbbf24" }
+      ];
+
+      series.forEach(s => {
+        ctx.beginPath();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = s.line;
+
+        data.forEach((point, index) => {
+          const x = padding + (index / Math.max(data.length - 1, 1)) * plotWidth;
+          const y = padding + ((maxValue - point[s.key]) / range) * plotHeight;
+
+          if (index === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            ctx.lineTo(x, y);
+          }
+        });
+
+        ctx.stroke();
+      });
+
+      let legendX = padding;
+
+      series.forEach(s => {
+        ctx.fillStyle = s.line;
+        ctx.fillRect(legendX, 8, 12, 12);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillText(s.label, legendX + 18, 18);
+
+        legendX += 45;
+      });
+    }
+
+    // ===================================================
+    initializePages();
+    checkApi(AUDIO_API, "/openapi.json", "audioStatus");
+    checkApi(EMOTION_API, "/health", "emotionStatus");
+    checkApi(MOTION_API, "/motion-info", "motionStatus");
+  </script>
+</body>
+</html>
+
+
+
+
+
+

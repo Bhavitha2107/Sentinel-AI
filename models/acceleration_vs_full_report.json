@@ -1,0 +1,169 @@
+{
+  "purpose": "Paired comparison using identical duplicate-aware GroupKFold validation samples.",
+  "n_splits": 5,
+  "dataset_rows": 3313,
+  "full_feature_count": 505,
+  "acceleration_feature_count": 144,
+  "overall_oof_metrics": {
+    "full_model": {
+      "accuracy": 0.9960760639903411,
+      "balanced_accuracy": 0.995999177352727,
+      "fall_precision": 0.9961811238406983,
+      "fall_recall": 0.9967248908296943,
+      "fall_f1": 0.9964529331514325
+    },
+    "acceleration_only": {
+      "accuracy": 0.9951705402958044,
+      "balanced_accuracy": 0.9951157161011827,
+      "fall_precision": 0.9956331877729258,
+      "fall_recall": 0.9956331877729258,
+      "fall_f1": 0.9956331877729258
+    }
+  },
+  "comparison_counts": {
+    "both_correct": 3297,
+    "both_wrong": 13,
+    "full_only_correct": 3
+  },
+  "fold_summaries": [
+    {
+      "fold": 1,
+      "full_model": {
+        "accuracy": 0.9967105263157895,
+        "balanced_accuracy": 0.996309963099631,
+        "fall_precision": 0.9941002949852508,
+        "fall_recall": 1.0,
+        "fall_f1": 0.9970414201183432
+      },
+      "acceleration_only": {
+        "accuracy": 0.9950657894736842,
+        "balanced_accuracy": 0.9944649446494465,
+        "fall_precision": 0.9911764705882353,
+        "fall_recall": 1.0,
+        "fall_f1": 0.9955686853766618
+      },
+      "validation_rows": 608,
+      "full_correct_accel_wrong": 1,
+      "accel_correct_full_wrong": 0,
+      "both_correct": 605,
+      "both_wrong": 2
+    },
+    {
+      "fold": 2,
+      "full_model": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "fall_precision": 1.0,
+        "fall_recall": 1.0,
+        "fall_f1": 1.0
+      },
+      "acceleration_only": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "fall_precision": 1.0,
+        "fall_recall": 1.0,
+        "fall_f1": 1.0
+      },
+      "validation_rows": 741,
+      "full_correct_accel_wrong": 0,
+      "accel_correct_full_wrong": 0,
+      "both_correct": 741,
+      "both_wrong": 0
+    },
+    {
+      "fold": 3,
+      "full_model": {
+        "accuracy": 0.9945945945945946,
+        "balanced_accuracy": 0.9950248756218906,
+        "fall_precision": 1.0,
+        "fall_recall": 0.9900497512437811,
+        "fall_f1": 0.995
+      },
+      "acceleration_only": {
+        "accuracy": 0.9932432432432432,
+        "balanced_accuracy": 0.9937810945273632,
+        "fall_precision": 1.0,
+        "fall_recall": 0.9875621890547264,
+        "fall_f1": 0.9937421777221527
+      },
+      "validation_rows": 740,
+      "full_correct_accel_wrong": 1,
+      "accel_correct_full_wrong": 0,
+      "both_correct": 735,
+      "both_wrong": 4
+    },
+    {
+      "fold": 4,
+      "full_model": {
+        "accuracy": 0.9902120717781403,
+        "balanced_accuracy": 0.9893425478695876,
+        "fall_precision": 0.9855072463768116,
+        "fall_recall": 0.9970674486803519,
+        "fall_f1": 0.9912536443148688
+      },
+      "acceleration_only": {
+        "accuracy": 0.9902120717781403,
+        "balanced_accuracy": 0.9893425478695876,
+        "fall_precision": 0.9855072463768116,
+        "fall_recall": 0.9970674486803519,
+        "fall_f1": 0.9912536443148688
+      },
+      "validation_rows": 613,
+      "full_correct_accel_wrong": 0,
+      "accel_correct_full_wrong": 0,
+      "both_correct": 607,
+      "both_wrong": 6
+    },
+    {
+      "fold": 5,
+      "full_model": {
+        "accuracy": 0.9983633387888707,
+        "balanced_accuracy": 0.9985250737463127,
+        "fall_precision": 1.0,
+        "fall_recall": 0.9970501474926253,
+        "fall_f1": 0.9985228951255539
+      },
+      "acceleration_only": {
+        "accuracy": 0.9967266775777414,
+        "balanced_accuracy": 0.9970501474926254,
+        "fall_precision": 1.0,
+        "fall_recall": 0.9941002949852508,
+        "fall_f1": 0.9970414201183432
+      },
+      "validation_rows": 611,
+      "full_correct_accel_wrong": 1,
+      "accel_correct_full_wrong": 0,
+      "both_correct": 609,
+      "both_wrong": 1
+    }
+  ],
+  "disagreements_by_activity": [
+    {
+      "activity": "812",
+      "full_only_correct": 1
+    },
+    {
+      "activity": "907",
+      "full_only_correct": 1
+    },
+    {
+      "activity": "920",
+      "full_only_correct": 1
+    }
+  ],
+  "disagreements_by_volunteer": [
+    {
+      "volunteer": "101",
+      "full_only_correct": 1
+    },
+    {
+      "volunteer": "107",
+      "full_only_correct": 1
+    },
+    {
+      "volunteer": "110",
+      "full_only_correct": 1
+    }
+  ],
+  "caveat": "These results describe this dataset and validation design only. They do not establish real-world fall-detection performance."
+}

@@ -1,0 +1,79 @@
+{
+  "dataset": "RAVDESS",
+  "model": "RBF SVM",
+  "recordings_used": 1440,
+  "training_recordings": 1080,
+  "testing_recordings": 360,
+  "feature_count": 154,
+  "unique_actors": 24,
+  "training_actors": 18,
+  "testing_actors": 6,
+  "accuracy": 0.46111111111111114,
+  "macro_f1": 0.43922413351785744,
+  "split": "GroupShuffleSplit by actor",
+  "random_state": 42,
+  "classification_report": {
+    "angry": {
+      "precision": 0.6944444444444444,
+      "recall": 0.5208333333333334,
+      "f1-score": 0.5952380952380952,
+      "support": 48.0
+    },
+    "calm": {
+      "precision": 0.49056603773584906,
+      "recall": 0.5416666666666666,
+      "f1-score": 0.5148514851485149,
+      "support": 48.0
+    },
+    "disgust": {
+      "precision": 0.5714285714285714,
+      "recall": 0.4166666666666667,
+      "f1-score": 0.4819277108433735,
+      "support": 48.0
+    },
+    "fearful": {
+      "precision": 0.37142857142857144,
+      "recall": 0.5416666666666666,
+      "f1-score": 0.4406779661016949,
+      "support": 48.0
+    },
+    "happy": {
+      "precision": 0.47058823529411764,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.3902439024390244,
+      "support": 48.0
+    },
+    "neutral": {
+      "precision": 0.23076923076923078,
+      "recall": 0.125,
+      "f1-score": 0.16216216216216217,
+      "support": 24.0
+    },
+    "sad": {
+      "precision": 0.3595505617977528,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.46715328467153283,
+      "support": 48.0
+    },
+    "surprised": {
+      "precision": 0.6,
+      "recall": 0.375,
+      "f1-score": 0.46153846153846156,
+      "support": 48.0
+    },
+    "accuracy": 0.46111111111111114,
+    "macro avg": {
+      "precision": 0.47359695661231715,
+      "recall": 0.44010416666666663,
+      "f1-score": 0.43922413351785744,
+      "support": 360.0
+    },
+    "weighted avg": {
+      "precision": 0.48978547166852293,
+      "recall": 0.46111111111111114,
+      "f1-score": 0.45769493160823715,
+      "support": 360.0
+    }
+  },
+  "limitation": "Acted emotion recognition, not a validated distress or emergency detector."
+}
